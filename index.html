@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Resolve theme before first paint: stored preference, else OS setting.
+       Kept inline and tiny so it runs synchronously with no flash. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Primary SEO meta -->
+  <title>Threeksha HR — Frontend Engineer &amp; Accessibility Advocate</title>
+  <meta name="description" content="Portfolio of Threeksha HR, a frontend engineer specializing in accessible, standards-based web interfaces. Explore projects, background, and ways to get in touch." />
+  <meta name="keywords" content="frontend engineer, web accessibility, WCAG, semantic HTML, portfolio, Threeksha HR " />
+  <meta name="author" content="Threeksha HR" />
+  <link rel="canonical" href="https://www.threeksha.dev/index.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f5f6f4" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Threeksha HR — Frontend Engineer &amp; Accessibility Advocate" />
+  <meta property="og:description" content="Frontend engineer building accessible, standards-based web interfaces. Browse projects and get in touch." />
+  <meta property="og:url" content="https://www.threeksha.dev/index.html" />
+  <meta property="og:site_name" content="Threekshan HR" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Threeksha HR — Frontend Engineer &amp; Accessibility Advocate" />
+  <meta name="twitter:description" content="Frontend engineer building accessible, standards-based web interfaces." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- JSON-LD structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Threeksha HR",
+    "jobTitle": "Frontend Engineer",
+    "url": "https://www.threeksha.dev/index.html",
+    "sameAs": [
+      "github.com/threeksha7",
+      "linkedin.com/in/threeksha-hr-947a172b6"
+    ],
+    "knowsAbout": ["Web Accessibility", "Semantic HTML", "Frontend Engineering"]
+  }
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="index.html">Threeksha HR<span class="dot">.</span></a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="nav-hint"><kbd>Tab</kbd> to navigate · <kbd>Enter</kbd> to select</p>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        <span class="visually-hidden">Toggle dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero__grid">
+        <div>
+          <span class="eyebrow">Frontend Engineer</span>
+          <h1 id="hero-heading">Interfaces that work for every hand, eye, and input device.</h1>
+          <p class="hero__lede">
+            I build web products with semantic markup and inclusive design at the core,
+            not bolted on at the end. Currently focused on component systems that pass
+            an audit without a single workaround.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="projects.html">View projects</a>
+            <a class="btn" href="contact.html">Get in touch</a>
+          </div>
+        </div>
+        <dl class="hero__meta">
+          <dt>Based in</dt>
+          <dd>Bangalore, India</dd>
+          <dt>Focus</dt>
+          <dd>Accessible frontend systems</dd>
+          <dt>Available for</dt>
+          <dd>Contract &amp; full-time roles</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="approach-heading">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="eyebrow">How I work</span>
+          <h2 id="approach-heading">Three things I hold to on every build</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Markup means something</h3>
+            <p>Every element is chosen for what it is, not how it looks. A button is a
+              <code>&lt;button&gt;</code>, a list is a <code>&lt;ul&gt;</code>. Styling never
+              overrides semantics.</p>
+          </article>
+          <article class="card">
+            <h3>Keyboard first</h3>
+            <p>If it can't be reached, read, and operated with a keyboard alone, it isn't
+              finished. Every interactive element gets a visible focus state.</p>
+          </article>
+          <article class="card">
+            <h3>Tested with real tools</h3>
+            <p>Screen readers, Lighthouse, and axe run against every page before it ships —
+              not as a final check, but throughout the build.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="highlight-heading">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="eyebrow">Selected work</span>
+          <h2 id="highlight-heading">Recent projects</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Weather Detection</h3>
+            <p>Developed a responsive Weather Detection Web Application using HTML, CSS, JavaScript, and a Weather API to display real-time weather information.
+Users can search any city or use their current location to view live temperature, humidity, wind speed, and weather conditions.</p>
+          </article>
+          <article class="card">
+            <h3>Stop-Watch-Webapp</h3>
+            <p>Developed a responsive Stopwatch Web Application using HTML, CSS, and JavaScript with start, pause, reset, and lap time functionalities.
+The application provides accurate time tracking through JavaScript timer functions and an intuitive, user-friendly interface.</p>
+          </article>
+        </div>
+        <p style="margin-top: 1.5rem;">
+          <a href="projects.html">See the full project list →</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-note">&copy; 2026 Threeksha HR. Built with semantic HTML5.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="theme.js" defer></script>
+
+</body>
+</html>

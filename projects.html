@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Resolve theme before first paint: stored preference, else OS setting.
+       Kept inline and tiny so it runs synchronously with no flash. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>Projects — Threeksha HR</title>
+  <meta name="description" content="Selected frontend engineering projects by Threeksha, including accessible dashboards, component libraries, and public-sector web tools." />
+  <meta name="keywords" content="frontend projects, accessible web apps, WCAG case studies, component library, Threeksha HR" />
+  <meta name="author" content="Threeksha HR " />
+  <link rel="canonical" href="https://www.threeksha.dev/projects.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f5f6f4" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Projects — Threeksha HR" />
+  <meta property="og:description" content="Selected frontend engineering projects focused on accessibility and semantic web development." />
+  <meta property="og:url" content="https://www.threeksha.dev/projects.html" />
+  <meta property="og:site_name" content="Threeksha HR" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Projects — Threeksha HR" />
+  <meta name="twitter:description" content="Selected frontend engineering projects focused on accessibility and semantic web development." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="index.html">Threeksha HR<span class="dot">.</span></a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="nav-hint"><kbd>Tab</kbd> to navigate · <kbd>Enter</kbd> to select</p>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        <span class="visually-hidden">Toggle dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="hero" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <span class="eyebrow">Work</span>
+        <h1 id="projects-heading">Projects, newest first.</h1>
+        <p class="hero__lede">
+          Each project links to a write-up or repository. Every one shipped with a
+          documented accessibility audit — not as an afterthought, but as a deliverable.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="project-list-heading">
+      <div class="wrap">
+        <h2 id="project-list-heading" class="visually-hidden">Full project list</h2>
+        <div class="card-grid">
+
+          <article class="project" aria-labelledby="project-1-title">
+            <h3 class="project__title" id="project-1-title"> Weather Detection </h3>
+            <p>Developed a responsive Weather Detection Web Application using HTML, CSS, JavaScript, and a Weather API to display real-time weather information.
+Users can search any city or use their current location to view live temperature, humidity, wind speed, and weather conditions.</p>
+            
+            <div class="project__links">
+              <a href="https://github.com/threeksha7/Weather-detection.git" aria-label="View source code repository">Repository</a>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="project-2-title">
+            <h3 class="project__title" id="project-2-title">Stop-Watch-Webapp </h3>
+            <p>Developed a responsive Stopwatch Web Application using HTML, CSS, and JavaScript with start, pause, reset, and lap time functionalities.
+The application provides accurate time tracking through JavaScript timer functions and an intuitive, user-friendly interface.</p>
+            
+            <div class="project__links">
+              <a href="https://github.com/threeksha7/Stopwatch-web-application.git" aria-label="View source code repository">Repository</a>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="project-3-title">
+            <h3 class="project__title" id="project-3-title">Interactive-Quiz-Game</h3>
+            <p>Developed an Interactive Quiz Game using HTML, CSS, and JavaScript with multiple-choice questions and real-time score tracking.
+The application provides instant feedback, calculates the final score, and offers a responsive, user-friendly interface.</p>
+            
+            <div class="project__links">
+              <a href="https://github.com/threeksha7/Interactive-Quiz-Game.git" aria-label="View source code repository">Repository</a>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="project-4-title">
+            <h3 class="project__title" id="project-4-title">Responsive-landing-page</h3>
+            <p> Developed a responsive landing page using HTML, CSS, and JavaScript that adapts seamlessly to different screen sizes and devices.
+ Implemented an interactive navigation menu with hover effects, smooth scrolling, and a clean, user-friendly interface.
+</p>
+            
+            <div class="project__links">
+              <a href="https://github.com/threeksha7/responsive_landing_page.git " aria-label="View the project"></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-note">&copy; 2026 Threeksha HR . Built with semantic HTML5.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="theme.js" defer></script>
+
+</body>
+</html>

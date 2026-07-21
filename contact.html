@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Resolve theme before first paint: stored preference, else OS setting.
+       Kept inline and tiny so it runs synchronously with no flash. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>Contact — Threeksha </title>
+  <meta name="description" content="Get in touch with Alex Rivera about frontend engineering and accessibility work. Accessible contact form plus direct email and social links." />
+  <meta name="keywords" content="contact frontend engineer, hire accessibility developer, Alex Rivera contact" />
+  <meta name="author" content="Threeksha HR" />
+  <link rel="canonical" href="https://www.threeksha.dev/contact.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f5f6f4" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact — Threeksha HR" />
+  <meta property="og:description" content="Get in touch with Alex Rivera about frontend engineering and accessibility work." />
+  <meta property="og:url" content="https://www.threeksha.dev/contact.html" />
+  <meta property="og:site_name" content="Threeksha HR" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Contact — Threeksha HR " />
+  <meta name="twitter:description" content="Get in touch with Alex Rivera about frontend engineering and accessibility work." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="index.html">Threeksha HR<span class="dot">.</span></a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="nav-hint"><kbd>Tab</kbd> to navigate · <kbd>Enter</kbd> to select</p>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        <span class="visually-hidden">Toggle dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="hero" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <span class="eyebrow">Contact</span>
+        <h1 id="contact-heading">Let's talk about the work.</h1>
+        <p class="hero__lede">
+          Fill out the form or reach out directly — either way I usually reply within
+          two business days.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-form-heading">
+      <div class="wrap contact-layout">
+
+        <div>
+          <h2 id="contact-form-heading" class="visually-hidden">Contact form</h2>
+
+          <form class="contact-form" id="contact-form" novalidate>
+
+            <div
+              id="form-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <fieldset>
+              <legend>Your details</legend>
+
+              <div class="form-field" id="name-field">
+                <label for="name">Full name <span class="required-flag" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  aria-required="true"
+                  aria-describedby="name-error"
+                />
+                <p class="form-error" id="name-error" role="alert">Please enter your name.</p>
+              </div>
+
+              <div class="form-field" id="email-field">
+                <label for="email">Email address <span class="required-flag" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                  aria-describedby="email-hint email-error"
+                />
+                <p class="form-hint" id="email-hint">I'll only use this to reply to you.</p>
+                <p class="form-error" id="email-error" role="alert">Please enter a valid email address.</p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your message</legend>
+
+              <div class="form-field" id="reason-field">
+                <label for="reason">What's this about?</label>
+                <select id="reason" name="reason" autocomplete="off">
+                  <option value="project">A project or role</option>
+                  <option value="speaking">Speaking or writing</option>
+                  <option value="feedback">Feedback on my site</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+
+              <div class="form-field" id="message-field">
+                <label for="message">Message <span class="required-flag" aria-hidden="true">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  aria-required="true"
+                  aria-describedby="message-hint message-error"
+                ></textarea>
+                <p class="form-hint" id="message-hint">A few sentences is plenty.</p>
+                <p class="form-error" id="message-error" role="alert">Please enter a message.</p>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn--primary">Send message</button>
+          </form>
+        </div>
+
+        <aside aria-labelledby="alt-contact-heading">
+          <h2 id="alt-contact-heading">Other ways to reach me</h2>
+          <dl class="contact-alt">
+            <dt>Email</dt>
+            <dd><a href="threeksha7@gmail.com">threeksha7@gmail.com</a></dd>
+
+            <dt>GitHub</dt>
+            <dd><a href="github.com/threeksha7">github.com/threeksha7</a></dd>
+
+            <dt>LinkedIn</dt>
+            <dd><a href="linkedin.com/in/threeksha-hr-947a172b6">linkedin.com/in/threeksha-hr-947a172b6</a></dd>
+
+            <dt>Phone Number</dt>
+            <dd>6363388789</dd>
+
+
+            <dt>Response time</dt>
+            <dd>Within 2 business days</dd>
+          </dl>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-note">&copy; 2026 Threeksha HR. Built with semantic HTML5.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Progressive-enhancement form validation.
+    // Native `required`/`type=email` still work if JS fails to load;
+    // this layer adds clear, programmatically-associated error text
+    // and moves focus to the first invalid field, announced via the
+    // aria-live status region above the form.
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+
+      function setError(fieldId, hasError) {
+        var wrapper = document.getElementById(fieldId + '-field');
+        if (!wrapper) return;
+        wrapper.classList.toggle('has-error', hasError);
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var name = document.getElementById('name');
+        var email = document.getElementById('email');
+        var message = document.getElementById('message');
+
+        var nameValid = name.value.trim().length > 0;
+        var emailValid = isValidEmail(email.value.trim());
+        var messageValid = message.value.trim().length > 0;
+
+        setError('name', !nameValid);
+        setError('email', !emailValid);
+        setError('message', !messageValid);
+
+        var firstInvalid = !nameValid ? name : (!emailValid ? email : (!messageValid ? message : null));
+
+        status.classList.remove('is-success');
+        status.classList.add('is-visible');
+
+        if (firstInvalid) {
+          status.textContent = 'There is a problem with the form. Please check the highlighted fields.';
+          firstInvalid.focus();
+          return;
+        }
+
+        status.classList.add('is-success');
+        status.textContent = 'Thanks, ' + name.value.trim() + ' — your message has been sent. I will reply within two business days.';
+        form.reset();
+        setError('name', false);
+        setError('email', false);
+        setError('message', false);
+      });
+    })();
+  </script>
+
+  <script src="theme.js" defer></script>
+
+</body>
+</html>
